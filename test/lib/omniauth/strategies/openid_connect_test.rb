@@ -168,6 +168,25 @@ module OmniAuth
       end
 
 
+      def test_option_display
+        strategy.options.client_options.host = 'example.com'
+
+        refute_includes strategy.authorize_params.keys, :display,
+                        'URI must not contain display'
+
+        strategy.options.display = 'popup'
+        assert_equal 'popup', strategy.authorize_params[:display]
+      end
+
+
+      # The options contain the client secret, and stdout ends up in log files.
+      def test_authorize_params_prints_nothing
+        strategy.options.client_options.host = 'example.com'
+
+        assert_silent { strategy.authorize_params }
+      end
+
+
       def test_option_custom_attributes
         strategy.options.client_options[:host] = 'foobar.com'
         strategy.options.extra_authorize_params = {resource: 'xyz'}

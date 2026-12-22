@@ -416,9 +416,10 @@ module OmniAuth
           opts.merge!(options.extra_authorize_params)
         end
 
-        # Optional params.
+        # Optional params. Read by key: options.display would call Kernel#display,
+        # which prints all options, including the client secret, to stdout.
         %i[display max_age acr_values ux].each do |key|
-          opts[key] = options.send(key)
+          opts[key] = options[key]
         end
 
         # end-user's preferred params.
