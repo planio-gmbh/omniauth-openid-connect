@@ -432,6 +432,18 @@ module OmniAuth
         strategy.callback_phase
       end
 
+      # The request phase has not run, so there is nothing to compare with.
+      def test_callback_phase_without_state_in_session
+        request.stubs(:params).returns('code' => SecureRandom.hex(16),
+                                       'state' => 'foobar')
+        request.stubs(:path_info).returns('')
+
+        strategy.call!('rack.session' => {})
+        strategy.expects(:fail!).
+          with(:csrf_detected, is_a(OmniAuth::Strategies::OpenIDConnect::CallbackError))
+        strategy.callback_phase
+      end
+
       def test_callback_phase_without_code
         state = SecureRandom.hex(16)
         nonce = SecureRandom.hex(16)

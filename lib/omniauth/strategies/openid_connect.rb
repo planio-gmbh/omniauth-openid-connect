@@ -320,9 +320,8 @@ module OmniAuth
                                   error_description,   # optional
                                   params['error_uri']) # optional
         end
-        if session['omniauth.state'] &&
-           (params['state'].to_s.empty? ||
-            params['state'] != session.delete('omniauth.state'))
+        if params['state'].to_s.empty? ||
+           params['state'] != session.delete('omniauth.state')
           # RFC 6749 4.1.2: クライアントからの認可リクエストに stateパラメータ
           # が含まれていた場合は, そのまま返ってくる. [REQUIRED]
           raise CallbackError.new(:csrf_detected, "Invalid 'state' parameter")
